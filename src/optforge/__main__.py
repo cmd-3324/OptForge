@@ -1,3 +1,4 @@
+
 """Allow ``python -m optforge``."""
 
 from optforge import main

@@ -13,10 +13,10 @@ from optforge.killNotif.cli import app as killnotif_app
 from optforge.portcheck.cli import app as portcheck_app
 from optforge.pycacheclean.cli import app as pycacheclean_app
 from optforge.volume.cli import app as volume_app
-
+from optforge.ranpass.ranpass import app as ran_app
 app = typer.Typer(
     name="optforge",
-    help="Developer utilities for ports, environment variables, disk usage, Python caches, and volume.",
+    help="Developer utilities for ports, environment variables, disk usage, Python caches, Random Password and volume.",
     no_args_is_help=True,
     rich_markup_mode="rich",
     context_settings={"help_option_names": ["-h", "--help"]},
@@ -52,7 +52,7 @@ app.add_typer(pycacheclean_app, name="pycache-clean")
 app.add_typer(pycacheclean_app, name="pycacheClean", hidden=True)
 app.add_typer(killnotif_app, name="killNotif")
 app.add_typer(volume_app, name="vol")
-
+app.add_typer(ran_app, name="ranpas")
 
 if __name__ == "__main__":
     app()

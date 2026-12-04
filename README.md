@@ -1,6 +1,6 @@
 # OptForge
 
-Small developer CLI tools for inspecting listening ports, checking environment variables, monitoring disk usage, cleaning Python cache artifacts, controlling output volume, and clearing Windows toast notifications. Most tools are cross-platform; `killNotif` is Windows-only.
+Small developer CLI tools for inspecting listening ports, checking environment variables, monitoring disk usage, cleaning Python cache artifacts, controlling output volume, clearing Windows toast notifications, and generating secure passwords. Most tools are cross-platform; `killNotif` is Windows-only.
 
 Built with Python, Typer, and Rich.
 
@@ -18,6 +18,7 @@ It helps you:
 - remove stale Python cache artifacts from local projects, without scanning `venv` or `.venv`
 - get, set, mute, and adjust the default output volume
 - clear Windows toast notifications, optionally for a single app (Windows 10/11 only)
+- generate random passwords with custom length and character sets, copied straight to the clipboard
 
 ## Why use OptForge?
 
@@ -70,6 +71,15 @@ Most tools are designed to be simple, fast, and cross-platform; `killNotif` is W
 - requires Windows 10/11 and Windows PowerShell 5.1+
 - not available on macOS or Linux; the command exits with code `3` there
 
+### Password generation
+
+- generate passwords with the `secrets` module (cryptographically strong)
+- optional length argument, or random length between `--min` and `--max`
+- toggle lowercase letters (`-l`), digits (`-n`), and special characters (`-s`)
+- default character set: letters + digits + punctuation when no flag is given
+- password copied to the clipboard automatically; desktop notification confirms
+- middle characters masked in the terminal output; full password still goes to the clipboard
+
 ## Installation
 
 Python 3.11 or newer is required.
@@ -109,6 +119,7 @@ pycache-clean --help
 vol --help
 killNotif --help   # Windows 10/11 only
 optforge killNotif --help
+ranpass --help
 ```
 
 ## Platform support
@@ -117,6 +128,7 @@ optforge killNotif --help
 | --- | --- | --- | --- |
 | `portcheck`, `envcheck`, `diskcheck`, `pycache-clean` | Yes | Yes | Yes |
 | `vol` | Yes | Yes | Yes |
+| `ranpass` | Yes | Yes | Yes |
 | `killNotif` | Windows 10/11 only | No | No |
 
 `vol` uses the system mixer: Core Audio on Windows, `osascript` on macOS, and `pactl`/`wpctl`/`amixer` on Linux.
@@ -196,6 +208,20 @@ killNotif --quiet
 
 Use `--aumid` to target one sender. `--json` prints `{"aumid": ..., "cleared": ...}`, and `--quiet` suppresses output. The command exits `0` on success, including when there was nothing to clear, and `3` when it cannot run.
 
+### Generate passwords
+
+`ranpass` builds a random password, copies it to the clipboard, and shows a desktop notification. Length is optional; when omitted, length is chosen randomly between `--min` and `--max`.
+
+```bash
+ranpass                 # random length, full character set
+ranpass 16              # 16 characters, full character set
+ranpass 12 -l -n        # letters and digits only
+ranpass 20 -s           # include special characters
+ranpass 12 --min 8 --max 16
+```
+
+Flags: `-l`/`--letter` (lowercase), `-n`/`--number` (digits), `-s`/`--stuff` (punctuation). With no flags, letters + digits + punctuation are used. The terminal prints the password with the middle masked (`a**********z`); the clipboard gets the full password.
+
 ## Project structure
 
 ```text
@@ -208,6 +234,7 @@ OptForge/
 │       ├── killNotif/
 │       ├── portcheck/
 │       ├── pycacheclean/
+│       ├── ranpass/
 │       └── volume/
 ├── Makefile
 ├── README.md
@@ -239,6 +266,7 @@ make test
 - pycaw for `vol` on Windows (installed automatically)
 - `pactl`, `wpctl`, or `amixer` for `vol` on Linux
 - Windows 10/11 and Windows PowerShell 5.1+ for `killNotif`
+- pyperclip and plyer for `ranpass` clipboard copy and notifications (installed automatically)
 
 All other commands work on Windows, macOS, and Linux.
 
@@ -258,4 +286,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Summary
 
-OptForge is a practical toolkit for developers working on local environments, especially when they need fast answers about ports, runtime configuration, storage health, output volume, Python project clutter, and Windows notification noise.
+OptForge is a practical toolkit for developers working on local environments, especially when they need fast answers about ports, runtime configuration, storage health, output volume, Python project clutter, Windows notification noise, and quick password generation.

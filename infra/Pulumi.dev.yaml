@@ -7,3 +7,6 @@ config:
   optforge:wslpassword:
     secure: v1:wHBeIA7rgyGnakaA:JSxUpOcmLlRrsmNUN91rgScdbpkWH+r3UaX1
   optforge:wslUser: POC
+  optforge:wslHost: 172.23.144.189
+  optforge:wslPassword:
+    secure: v1:EWJ31ghW5IMC/yTi:qAY4vWBUZ0R1qZ6wv8E15JbU7BrgFnijrwf7

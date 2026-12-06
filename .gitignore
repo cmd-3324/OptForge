@@ -17,3 +17,4 @@ htmlcov/
 .claude/
 CLAUDE.md
 AGENTS.md
+infra/sdks/

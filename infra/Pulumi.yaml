@@ -8,3 +8,9 @@ config:
   pulumi:tags:
     value:
       pulumi:template: python
+packages:
+  arvan:
+    source: terraform-provider
+    version: 1.5.1
+    parameters:
+      - arvancloud/arvan

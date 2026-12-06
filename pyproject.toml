@@ -34,6 +34,7 @@ dependencies = [
     "typer>=0.12.0",
 	"pyperclip",
 	"plyer",
+    "qrcode[pil]>=8.0",
 ]
 
 [project.optional-dependencies]
@@ -55,6 +56,7 @@ pycacheClean = "optforge.pycacheclean.cli:app"
 killNotif = "optforge.killNotif.cli:app"
 vol = "optforge.volume.cli:app"
 ranpass = "optforge.ranpass.ranpass:main"
+qrme = "optforge.qrme.qrme:app"
 
 [project.urls]
 Homepage = "https://github.com/cmd-3324/OptForge"

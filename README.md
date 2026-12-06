@@ -1,6 +1,6 @@
 # OptForge
 
-Small developer CLI tools for inspecting listening ports, checking environment variables, monitoring disk usage, cleaning Python cache artifacts, controlling output volume, clearing Windows toast notifications, and generating secure passwords. Most tools are cross-platform; `killNotif` is Windows-only.
+Small developer CLI tools for inspecting listening ports, checking environment variables, monitoring disk usage, cleaning Python cache artifacts, controlling output volume, clearing Windows toast notifications, generating secure passwords, and generating QR codes. Most tools are cross-platform; `killNotif` is Windows-only.
 
 Built with Python, Typer, and Rich.
 
@@ -19,6 +19,7 @@ It helps you:
 - get, set, mute, and adjust the default output volume
 - clear Windows toast notifications, optionally for a single app (Windows 10/11 only)
 - generate random passwords with custom length and character sets, copied straight to the clipboard
+- generate QR codes from URLs or text, save them as PNG, and open them automatically
 
 ## Why use OptForge?
 
@@ -80,6 +81,14 @@ Most tools are designed to be simple, fast, and cross-platform; `killNotif` is W
 - password copied to the clipboard automatically; desktop notification confirms
 - middle characters masked in the terminal output; full password still goes to the clipboard
 
+### QR code generation
+
+- generate a QR code from a URL or any text
+- save as PNG to a chosen folder or file path
+- automatically pick a unique filename (`qrcode_1.png`, `qrcode_2.png`, ...) on collision
+- open the saved image in the default viewer after generation
+- `deleteAll` removes every `qrcode*.png` from the target folder after a confirmation delay
+
 ## Installation
 
 Python 3.11 or newer is required.
@@ -120,6 +129,7 @@ vol --help
 killNotif --help   # Windows 10/11 only
 optforge killNotif --help
 ranpass --help
+qrme --help
 ```
 
 ## Platform support
@@ -129,6 +139,7 @@ ranpass --help
 | `portcheck`, `envcheck`, `diskcheck`, `pycache-clean` | Yes | Yes | Yes |
 | `vol` | Yes | Yes | Yes |
 | `ranpass` | Yes | Yes | Yes |
+| `qrme` | Yes | Yes | Yes |
 | `killNotif` | Windows 10/11 only | No | No |
 
 `vol` uses the system mixer: Core Audio on Windows, `osascript` on macOS, and `pactl`/`wpctl`/`amixer` on Linux.
@@ -222,6 +233,17 @@ ranpass 12 --min 8 --max 16
 
 Flags: `-l`/`--letter` (lowercase), `-n`/`--number` (digits), `-s`/`--stuff` (punctuation). With no flags, letters + digits + punctuation are used. The terminal prints the password with the middle masked (`a**********z`); the clipboard gets the full password.
 
+### Generate QR codes
+
+`qrme` builds a QR code from a URL or text, saves it as a PNG, and opens it in the default image viewer.
+
+```bash
+optforge qrme startup              # interactive: enter text, choose save location
+optforge qrme deleteAll            # remove all qrcode*.png from the target folder
+```
+
+`startup` prompts for the content and the save path (defaults to `~/Documents`). If the path is a directory, the file is saved as `qrcode.png` inside it; an existing file gets a `_1`, `_2`, ... suffix. `deleteAll` asks for confirmation, waits 10 seconds (press `Ctrl+C` to cancel), then removes every `qrcode*.png` from the folder.
+
 ## Project structure
 
 ```text
@@ -234,6 +256,7 @@ OptForge/
 │       ├── killNotif/
 │       ├── portcheck/
 │       ├── pycacheclean/
+│       ├── qrme/
 │       ├── ranpass/
 │       └── volume/
 ├── Makefile
@@ -267,6 +290,7 @@ make test
 - `pactl`, `wpctl`, or `amixer` for `vol` on Linux
 - Windows 10/11 and Windows PowerShell 5.1+ for `killNotif`
 - pyperclip and plyer for `ranpass` clipboard copy and notifications (installed automatically)
+- qrcode with Pillow for `qrme` PNG output (installed automatically)
 
 All other commands work on Windows, macOS, and Linux.
 
@@ -286,4 +310,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Summary
 
-OptForge is a practical toolkit for developers working on local environments, especially when they need fast answers about ports, runtime configuration, storage health, output volume, Python project clutter, Windows notification noise, and quick password generation.
+OptForge is a practical toolkit for developers working on local environments, especially when they need fast answers about ports, runtime configuration, storage health, output volume, Python project clutter, Windows notification noise, quick password generation, and QR code creation.

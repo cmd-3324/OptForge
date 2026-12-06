@@ -1,14 +1,15 @@
 import random
 import secrets
 import string as st
-from typing import Annotated
-from typer import Typer, Argument, Option, echo, Exit, run
-from plyer import notification
-from rich.text import Text
-import pyperclip as pyp
-from rich.console import Console
-from rich.theme import Theme
 from sys import platform
+from typing import Annotated
+
+import pyperclip as pyp
+from plyer import notification
+from rich.console import Console
+from rich.text import Text
+from rich.theme import Theme
+from typer import Argument, Exit, Option, Typer, echo, run
 
 app = Typer(
     name="RanPass",

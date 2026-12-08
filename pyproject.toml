@@ -10,7 +10,7 @@ authors = [
 ]
 
 requires-python = ">=3.11"
-keywords = ["cli", "developer-tools", "ports", "environment", "disk", "pycache"]
+keywords = ["cli", "developer-tools", "ports", "environment", "disk", "pycache", 'sysinfo', 'ranpass','qrme']
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
@@ -32,9 +32,11 @@ dependencies = [
     "pycaw>=20240210; sys_platform == 'win32'",
     "rich>=13.7.0",
     "typer>=0.12.0",
-	"pyperclip",
-	"plyer",
+    "pyperclip",
+    "plyer",
     "qrcode[pil]>=8.0",
+    "uuid>=1.30",
+    "py-cpuinfo>=9.0.0",
 ]
 
 [project.optional-dependencies]
@@ -57,6 +59,9 @@ killNotif = "optforge.killNotif.cli:app"
 vol = "optforge.volume.cli:app"
 ranpass = "optforge.ranpass.ranpass:main"
 qrme = "optforge.qrme.qrme:app"
+sysinfo = 'optforge.sysinfo.SysInfo:app'
+
+
 
 [project.urls]
 Homepage = "https://github.com/cmd-3324/OptForge"

@@ -14,6 +14,7 @@ from optforge.portcheck.cli import app as portcheck_app
 from optforge.pycacheclean.cli import app as pycacheclean_app
 from optforge.volume.cli import app as volume_app
 from optforge.qrme.qrme import app as qr_app
+from optforge.sysinfo.SysInfo import app as sys_app
 from optforge.ranpass.ranpass import app as ran_app
 app = typer.Typer(
     name="optforge",
@@ -53,6 +54,7 @@ app.add_typer(pycacheclean_app, name="pycache-clean")
 app.add_typer(pycacheclean_app, name="pycacheClean", hidden=True)
 app.add_typer(killnotif_app, name="killNotif")
 app.add_typer(volume_app, name="vol")
+app.add_typer(sys_app, name='sysinfo')
 app.add_typer(ran_app, name="ranpas")
 app.add_typer(qr_app, name="qrme")
 if __name__ == "__main__":

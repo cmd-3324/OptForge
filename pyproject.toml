@@ -60,7 +60,7 @@ vol = "optforge.volume.cli:app"
 ranpass = "optforge.ranpass.ranpass:main"
 qrme = "optforge.qrme.qrme:app"
 sysinfo = 'optforge.sysinfo.SysInfo:app'
-
+pys = "optforge.pys.pys:app"
 
 
 [project.urls]

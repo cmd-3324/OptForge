@@ -10,6 +10,7 @@ from optforge.core.version import get_version
 from optforge.diskcheck.cli import app as diskcheck_app
 from optforge.envcheck.cli import app as envcheck_app
 from optforge.killNotif.cli import app as killnotif_app
+from optforge.pys.pys import app as pys_app
 from optforge.portcheck.cli import app as portcheck_app
 from optforge.pycacheclean.cli import app as pycacheclean_app
 from optforge.volume.cli import app as volume_app
@@ -18,7 +19,7 @@ from optforge.sysinfo.SysInfo import app as sys_app
 from optforge.ranpass.ranpass import app as ran_app
 app = typer.Typer(
     name="optforge",
-    help="Ports, env vars, disk, pycache, volume, notifications, passwords and QR codes.",
+    help="Ports, env vars, disk, pycache, volume, notifications, passwords, List python files and QR codes.",
     no_args_is_help=True,
     rich_markup_mode="rich",
     context_settings={"help_option_names": ["-h", "--help"]},
@@ -56,6 +57,7 @@ app.add_typer(killnotif_app, name="killNotif")
 app.add_typer(volume_app, name="vol")
 app.add_typer(sys_app, name='sysinfo')
 app.add_typer(ran_app, name="ranpas")
+app.add_typer(pys_app, name="pys")
 app.add_typer(qr_app, name="qrme")
 if __name__ == "__main__":
     app()
